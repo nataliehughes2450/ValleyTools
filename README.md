@@ -1,2 +1,25 @@
 # ValleyTools
-Valley Tools is a modest collection of tools I got tired of rewriting. Valley Tools began as a weekend thing and slowly grew from there. Feel free to look around Valley Tools, most of it is self explanatory.
+
+Count text with Python 3.8+; no dependencies or installation needed.
+
+```sh
+python app.py notes.txt
+# For a file containing "hello world" followed by a newline:
+# {"characters": 12, "lines": 1, "words": 2}
+
+python app.py --help
+python -m unittest -v
+```
+
+## Counting rules
+
+- Input must be UTF-8. Unreadable or invalid files produce a stderr error and exit status 2.
+- Lines follow Python's `str.splitlines()`: an empty file has zero lines; a final newline adds no extra line.
+- Words are separated by whitespace.
+- Characters count Unicode code points, including whitespace, not bytes.
+- CRLF and CR line endings are normalized to LF before counting.
+- The entire file is read into memory; use this for small text files.
+
+For Python use, import `summarize` from `app` and pass a string. Direct calls count the string as supplied, without newline normalization.
+
+Maintained by Elang Halim, Depok.
