@@ -22,7 +22,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
-        text = args.file.read_text(encoding="utf-8")
+        text = args.file.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as exc:
         parser.error(f"cannot read {args.file}: {exc}")
 
