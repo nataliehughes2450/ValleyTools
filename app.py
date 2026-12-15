@@ -23,7 +23,7 @@ def main(argv=None):
 
     try:
         text = args.file.read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeError) as exc:
+    except (OSError, UnicodeError, ValueError) as exc:
         parser.error(f"cannot read {args.file}: {exc}")
 
     print(json.dumps(summarize(text), sort_keys=True))
